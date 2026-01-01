@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dockerignore
+.woodpecker
+ci/
+*.md
+plugin.json
+check.sh
+.env
+.secrets.env
+output.json

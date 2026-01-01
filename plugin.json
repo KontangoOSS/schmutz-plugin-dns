@@ -1,0 +1,104 @@
+{
+  "name": "plugins-dns",
+  "version": "1.0.0",
+  "description": "Cloudflare DNS record management for Woodpecker CI — create, update, list, and delete DNS records. Enforces explicit per-service records (no wildcards).",
+  "author": "Kontango",
+  "repo": "https://ghcr.io/kontangooss/schmutz-plugin-dns",
+  "image": "ghcr.io/kontangooss/schmutz-plugin-dns",
+  "settings": {
+    "required": {
+      "action": {
+        "type": "string",
+        "description": "The action to perform: health, create, update, delete, list, get"
+      },
+      "zone_id": {
+        "type": "string",
+        "description": "Cloudflare zone ID"
+      },
+      "token": {
+        "type": "string",
+        "secret": true,
+        "description": "Cloudflare API token with DNS edit permissions"
+      }
+    },
+    "optional": {
+      "record_name": {
+        "type": "string",
+        "description": "DNS record name (e.g. myapp — will be appended to zone domain)"
+      },
+      "record_type": {
+        "type": "string",
+        "default": "A",
+        "description": "Record type: A, AAAA, CNAME, TXT, MX, SRV"
+      },
+      "record_value": {
+        "type": "string",
+        "description": "Record value (IP address, hostname, etc.)"
+      },
+      "record_ttl": {
+        "type": "integer",
+        "default": 1,
+        "description": "TTL in seconds (1 = auto)"
+      },
+      "proxied": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable Cloudflare proxy (orange cloud)"
+      },
+      "record_id": {
+        "type": "string",
+        "description": "Cloudflare record ID (for update/delete operations)"
+      },
+      "comment": {
+        "type": "string",
+        "default": "Managed by Woodpecker CI",
+        "description": "Comment attached to the DNS record"
+      },
+      "skip_verify": {
+        "type": "boolean",
+        "default": false,
+        "description": "Skip TLS certificate verification"
+      },
+      "debug": {
+        "type": "boolean",
+        "default": false,
+        "description": "Enable debug logging"
+      },
+      "dry_run": {
+        "type": "boolean",
+        "default": false,
+        "description": "Log what would happen without making changes"
+      }
+    }
+  },
+  "actions": [
+    {
+      "name": "health",
+      "description": "Verify Cloudflare API token and zone access"
+    },
+    {
+      "name": "create",
+      "description": "Create a new DNS record (fails if record already exists)"
+    },
+    {
+      "name": "update",
+      "description": "Update an existing DNS record"
+    },
+    {
+      "name": "delete",
+      "description": "Delete a DNS record by ID or name"
+    },
+    {
+      "name": "list",
+      "description": "List all DNS records in the zone"
+    },
+    {
+      "name": "get",
+      "description": "Get a specific DNS record by name"
+    },
+    {
+      "name": "ensure",
+      "description": "Create record if missing, update if different (idempotent)"
+    }
+  ]
+}

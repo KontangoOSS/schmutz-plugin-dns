@@ -1,0 +1,22 @@
+when:
+  - event: push
+    branch: [main]
+  - event: tag
+
+steps:
+  - name: build-and-push
+    image: docker:cli
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      REGISTRY_USER:
+        from_secret: REGISTRY_USER
+      REGISTRY_PASSWORD:
+        from_secret: REGISTRY_PASSWORD
+    commands:
+      - set -e
+      - IMAGE="ghcr.io/kontangooss/schmutz-plugin-dns"
+      - echo "$REGISTRY_PASSWORD" | docker login "${IMAGE%%/*}" -u "$REGISTRY_USER" --password-stdin
+      - docker build -t "$IMAGE:latest" -t "$IMAGE:${CI_COMMIT_SHA:0:8}" .
+      - docker push "$IMAGE:latest"
+      - docker push "$IMAGE:${CI_COMMIT_SHA:0:8}"
